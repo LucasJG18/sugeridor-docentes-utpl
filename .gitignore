@@ -37,4 +37,4 @@ data/*.sql
 Thumbs.db
 .vscode/
 .idea/
-*.log
+*.log.directory
