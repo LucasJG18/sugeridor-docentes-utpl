@@ -1,0 +1,40 @@
+# ==========================================
+# ENTORNOS VIRTUALES
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Pytest/
+.pytest_cache/
+
+# ==========================================
+# VARIABLES DE ENTORNO (¡CRÍTICO!)
+# ==========================================
+.env
+.streamlit/secrets.toml
+
+# ==========================================
+# DATOS (Archivos pesados o confidenciales)
+# ==========================================
+data/raw/*.xlsx
+data/processed/*
+*.sql
+*.backup
+
+# ==========================================
+# SISTEMAS OPERATIVOS / IDEs
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
