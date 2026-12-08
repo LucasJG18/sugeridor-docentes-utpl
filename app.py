@@ -1,6 +1,9 @@
+import time
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from sqlalchemy.exc import OperationalError
 from config import get_engine
 
 # Configuración de la página
@@ -200,12 +203,29 @@ st.markdown(f"""
 def get_db_connection():
     return get_engine()
 
+# 🔥 NUEVA FUNCIÓN PARA MANEJAR EL DESPERTAR DE NEON
+def fetch_data(query, engine, params=None):
+    """Ejecuta una consulta SQL. Si la BD está dormida, reintenta hasta 3 veces."""
+    max_retries = 3
+    for intento in range(max_retries):
+        try:
+            with engine.connect() as conn:
+                return pd.read_sql(query, conn, params=params)
+        except OperationalError:
+            if intento < max_retries - 1:
+                # Si falla, muestra un mensaje y espera 2 segundos
+                st.toast(f"⏳ Despertando base de datos (Intento {intento+1}/{max_retries})...", icon="🔄")
+                time.sleep(2)
+            else:
+                st.error("🚨 No se pudo conectar a la base de datos. Recarga la página.")
+                st.stop()
+
 engine = get_db_connection()
 
 @st.cache_data
 def cargar_asignaturas():
     query = "SELECT asignatura_id, nombre, facultad FROM dim_asignatura ORDER BY facultad, nombre"
-    return pd.read_sql(query, engine)
+    return fetch_data(query, engine)
 
 df_asignaturas = cargar_asignaturas()
 
@@ -296,7 +316,7 @@ else:
             WHERE asignatura_id = {int(asig_id)}
             ORDER BY afinidad DESC, ciclos_dictados DESC
         """
-        return pd.read_sql(query, engine)
+        return fetch_data(query, engine)
 
     df_raw = cargar_sugerencias(asig_info['asignatura_id'])
 
