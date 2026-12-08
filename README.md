@@ -6,7 +6,7 @@
 
 Herramienta analítica diseñada para el Vicerrectorado Académico que automatiza la asignación de docentes a asignaturas, garantizando la idoneidad mediante el cruce de **formación académica** y **experiencia histórica**.
 
-🔗 **[Ver Demo en Vivo (Producción)](https://sugeridor-docentes-utpl.streamlit.app/)**
+🔗 **[Ver Demo en Vivo (Producción)](https://sugeridor-docentes-utpl-6e4sxxzwokza5eziy9c9cy.streamlit.app/)**
 
 ## 🎯 El Desafío
 La asignación de materias se realizaba de forma manual, lo que dificultaba evaluar objetivamente si el perfil profesional de un docente (sus títulos) era afín al campo de conocimiento de la asignatura. Además, la experiencia estaba registrada en múltiples archivos Excel con formatos inconsistentes a lo largo de 5 años.
